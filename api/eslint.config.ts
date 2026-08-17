@@ -1,8 +1,10 @@
 import stylistic from '@stylistic/eslint-plugin';
 import { defineConfig } from 'eslint/config';
 import importPlugin from 'eslint-plugin-import';
+import tseslint from 'typescript-eslint';
 
 export default defineConfig([
+  ...tseslint.configs.recommended,
   {
     files: ['**/*.ts'],
     plugins: {
@@ -51,6 +53,10 @@ export default defineConfig([
           },
         },
       ],
+      /* TypeScript rules */
+      '@typescript-eslint/consistent-type-imports': ['error', {
+        fixStyle: 'separate-type-imports',
+      }],
     },
   },
 ]);
