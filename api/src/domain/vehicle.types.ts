@@ -3,10 +3,10 @@ interface Vehicle {
   longitude: number;
 }
 
-interface Bus extends Vehicle {
+export interface Bus extends Vehicle {
   type: 'bus';
 }
 
-interface Train extends Vehicle {
+export interface Train extends Vehicle {
   type: 'train';
 }
