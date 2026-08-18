@@ -6,9 +6,9 @@ import { apiFetch } from '../../utils/apiFetch';
  * This provider implementation utilizes the official CTA Bus Tracker and CTA Train Tracker APIs to
  * fetch data on active vehicles.
  */
-export class VehicleProviderCTA implements VehicleProvider {
-  private busApi: BusApiCTA;
-  private trainApi: TrainApiCTA;
+export class VehicleProviderCta implements VehicleProvider {
+  private busApi: BusApiCta;
+  private trainApi: TrainApiCta;
 
   constructor(config: {
     busApiBaseUrl: string;
@@ -16,11 +16,11 @@ export class VehicleProviderCTA implements VehicleProvider {
     trainApiBaseUrl: string;
     trainApiKey: string;
   }) {
-    this.busApi = new BusApiCTA({
+    this.busApi = new BusApiCta({
       apiBaseUrl: config.busApiBaseUrl,
       apiKey: config.busApiKey,
     });
-    this.trainApi = new TrainApiCTA({
+    this.trainApi = new TrainApiCta({
       apiBaseUrl: config.trainApiBaseUrl,
       apiKey: config.trainApiKey,
     });
@@ -40,7 +40,7 @@ export class VehicleProviderCTA implements VehicleProvider {
  * 
  * For API documentation, please refer to the {@link https://www.transitchicago.com/assets/1/6/cta_Bus_Tracker_API_Developer_Guide_and_Documentation_2025-04-21.pdf|offical documentation}.
  */
-class BusApiCTA {
+class BusApiCta {
   private apiBaseUrl: string;
   private apiKey: string;
 
@@ -63,7 +63,7 @@ class BusApiCTA {
  * 
  * For API documentation, please refer to the {@link https://www.transitchicago.com/assets/1/6/cta_Train_Tracker_API_Developer_Guide_and_Documentation.pdf|offical documentation}.
  */
-class TrainApiCTA {
+class TrainApiCta {
   private apiBaseUrl: string;
   private apiKey: string;
 
@@ -83,13 +83,13 @@ class TrainApiCTA {
 
   private async fetchTrains(routes: string[]) {
     const params = this.createParams();
-    const routesCTA = this.mapRoutesCTA(routes);
+    const routesCta = this.mapRoutesCta(routes);
 
-    params.append('rt', routesCTA.join(','));
+    params.append('rt', routesCta.join(','));
 
     const url = `http://${this.apiBaseUrl}/ttpositions.aspx`;
 
-    return await apiFetch.get<FetchTrainsResponseCTA>(url, params);
+    return await apiFetch.get<FetchTrainsResponseCta>(url, params);
   }
 
   private createParams() {
@@ -99,21 +99,21 @@ class TrainApiCTA {
     });
   }
 
-  private mapRoutesCTA(routes: string[]) {
+  private mapRoutesCta(routes: string[]) {
     return routes.map((route) => {
-      if (this.isValidRouteCTA(route)) {
-        return trainRoutesCTA[route];
+      if (this.isValidRouteCta(route)) {
+        return trainRoutesCta[route];
       }
 
       throw new Error(`Unknown CTA train route: ${route}`);
     });
   }
 
-  private isValidRouteCTA(route: string): route is TrainRouteCTA {
-    return route in trainRoutesCTA;
+  private isValidRouteCta(route: string): route is TrainRouteCta {
+    return route in trainRoutesCta;
   }
 
-  private transformResponse(response: FetchTrainsResponseCTA) {
+  private transformResponse(response: FetchTrainsResponseCta) {
     const trains: Train[] = [];
 
     for (const route of response.ctatt.route) {
@@ -133,24 +133,24 @@ class TrainApiCTA {
   }
 }
 
-interface FetchTrainsResponseCTA {
+interface FetchTrainsResponseCta {
   ctatt: {
-    route: RouteCTA[];
+    route: RouteCta[];
   };
 }
 
-interface RouteCTA {
+interface RouteCta {
   '@name': string;
-  train: TrainCTA[];
+  train: TrainCta[];
 }
 
-interface TrainCTA {
+interface TrainCta {
   rn: string;
   lat: number;
   lon: number;
 }
 
-const trainRoutesCTA = {
+const trainRoutesCta = {
   red: 'red',
   blue: 'blue',
   brown: 'brn',
@@ -161,4 +161,4 @@ const trainRoutesCTA = {
   yellow: 'y',
 } as const;
 
-type TrainRouteCTA = keyof typeof trainRoutesCTA;
+type TrainRouteCta = keyof typeof trainRoutesCta;

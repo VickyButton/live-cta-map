@@ -1,5 +1,5 @@
 import { VehicleControllerH3 } from './controllers/vehicleController/VehicleControllerH3';
-import { VehicleProviderCTA } from './providers/vehicleProvider/VehicleProviderCTA';
+import { VehicleProviderCta } from './providers/vehicleProvider/VehicleProviderCta';
 import { VehicleServiceBase } from './services/vehicleSerivce/VehicleServiceBase';
 import { H3, serve } from 'h3';
 
@@ -17,7 +17,7 @@ function createDevServer() {
   };
 
   /* Providers */
-  const vehicleProvider = new VehicleProviderCTA({
+  const vehicleProvider = new VehicleProviderCta({
     busApiBaseUrl: config.busApiBaseUrl,
     busApiKey: config.busApiKey,
     trainApiBaseUrl: config.trainProviderApiBaseUrl,
