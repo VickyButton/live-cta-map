@@ -1,4 +1,6 @@
 interface Vehicle {
+  /** The vehicle's unique identifier within its transit system. */
+  id: string;
   /** The transit system to which the vehicle belongs to. */
   system: string;
   /** The vehicle's last pinged latitude, in decimal degrees. */

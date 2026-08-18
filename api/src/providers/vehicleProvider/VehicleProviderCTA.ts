@@ -81,7 +81,7 @@ class TrainApiCTA {
     return this.transformResponse(response);
   }
 
-  private fetchTrains(routes: string[]) {
+  private async fetchTrains(routes: string[]) {
     const params = this.createParams();
     const routesCTA = this.mapRoutesCTA(routes);
 
@@ -89,7 +89,7 @@ class TrainApiCTA {
 
     const url = `http://${this.apiBaseUrl}/ttpositions.aspx`;
 
-    return apiFetch.get<FetchTrainsResponseCTA>(url, params);
+    return await apiFetch.get<FetchTrainsResponseCTA>(url, params);
   }
 
   private createParams() {
@@ -120,6 +120,7 @@ class TrainApiCTA {
       for (const train of route.train) {
         trains.push({
           system: 'cta',
+          id: train.rn,
           latitude: train.lat,
           longitude: train.lon,
           type: 'train',
@@ -144,6 +145,7 @@ interface RouteCTA {
 }
 
 interface TrainCTA {
+  rn: string;
   lat: number;
   lon: number;
 }
