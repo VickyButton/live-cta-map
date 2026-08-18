@@ -78,12 +78,12 @@ class TrainApiCta {
   public async getTrains(routes: string[]) {
     const response = await this.fetchTrains(routes);
 
-    return this.transformResponse(response);
+    return this.mapTrainsFromResponse(response);
   }
 
   private async fetchTrains(routes: string[]) {
     const params = this.createParams();
-    const routesCta = this.mapRoutesCta(routes);
+    const routesCta = this.mapCtaRoutes(routes);
 
     params.append('rt', routesCta.join(','));
 
@@ -99,21 +99,21 @@ class TrainApiCta {
     });
   }
 
-  private mapRoutesCta(routes: string[]) {
+  private mapCtaRoutes(routes: string[]) {
     return routes.map((route) => {
-      if (this.isValidRouteCta(route)) {
-        return trainRoutesCta[route];
+      if (this.isValidCtaRoute(route)) {
+        return ctaTrainRoutes[route];
       }
 
       throw new Error(`Unknown CTA train route: ${route}`);
     });
   }
 
-  private isValidRouteCta(route: string): route is TrainRouteCta {
-    return route in trainRoutesCta;
+  private isValidCtaRoute(route: string): route is TrainRouteCta {
+    return route in ctaTrainRoutes;
   }
 
-  private transformResponse(response: FetchTrainsResponseCta) {
+  private mapTrainsFromResponse(response: FetchTrainsResponseCta) {
     const trains: Train[] = [];
 
     for (const route of response.ctatt.route) {
@@ -150,7 +150,7 @@ interface TrainCta {
   lon: number;
 }
 
-const trainRoutesCta = {
+const ctaTrainRoutes = {
   red: 'red',
   blue: 'blue',
   brown: 'brn',
@@ -161,4 +161,4 @@ const trainRoutesCta = {
   yellow: 'y',
 } as const;
 
-type TrainRouteCta = keyof typeof trainRoutesCta;
+type TrainRouteCta = keyof typeof ctaTrainRoutes;
