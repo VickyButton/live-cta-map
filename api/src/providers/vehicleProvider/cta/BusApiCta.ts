@@ -57,12 +57,12 @@ export class BusApiCta {
   }
 
   private mapBusesFromResponse(response: FetchBusesResponseCta) {
-    const buses: Bus[] = [];
-
     // If no vehicles included in response, exit early.
     if (!response['bustime-response'].vehicle) {
-      return buses;
+      return [];
     }
+
+    const buses: Bus[] = [];
 
     // If vehicle is not an array, but a single object, push to array and return.
     if (!Array.isArray(response['bustime-response'].vehicle)) {
