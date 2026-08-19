@@ -1,5 +1,5 @@
 import { VehicleControllerH3 } from './controllers/vehicleController/VehicleControllerH3';
-import { VehicleProviderCta } from './providers/vehicleProvider/VehicleProviderCta';
+import { VehicleProviderCta } from './providers/vehicleProvider/cta/VehicleProviderCta';
 import { VehicleServiceBase } from './services/vehicleSerivce/VehicleServiceBase';
 import { H3, serve } from 'h3';
 
