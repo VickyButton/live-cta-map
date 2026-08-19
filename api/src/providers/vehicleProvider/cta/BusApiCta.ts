@@ -62,14 +62,12 @@ export class BusApiCta {
       return [];
     }
 
-    const buses: Bus[] = [];
-
-    // If vehicle is not an array, but a single object, push to array and return.
+    // If vehicle is not an array, but a single object, return in array.
     if (!Array.isArray(response['bustime-response'].vehicle)) {
-      buses.push(this.toDomainBus(response['bustime-response'].vehicle));
-
-      return buses;
+      return [this.toDomainBus(response['bustime-response'].vehicle)];
     }
+
+    const buses: Bus[] = [];
 
     // Iterate through vehicles and push to array.
     for (const bus of response['bustime-response'].vehicle) {
