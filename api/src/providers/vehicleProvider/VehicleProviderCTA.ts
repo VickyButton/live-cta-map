@@ -117,19 +117,25 @@ class TrainApiCta {
     const trains: Train[] = [];
 
     for (const route of response.ctatt.route) {
+      const routeName = route['@name'];
+
       for (const train of route.train) {
-        trains.push({
-          system: 'cta',
-          id: train.rn,
-          latitude: train.lat,
-          longitude: train.lon,
-          type: 'train',
-          route: route['@name'],
-        });
+        trains.push(this.toDomainTrain(routeName, train));
       }
     }
 
     return trains;
+  }
+
+  private toDomainTrain(route: string, train: TrainCta): Train {
+    return {
+      system: 'cta',
+      id: train.rn,
+      latitude: train.lat,
+      longitude: train.lon,
+      type: 'train',
+      route: route,
+    };
   }
 }
 
