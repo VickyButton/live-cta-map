@@ -62,19 +62,12 @@ export class BusApiCta {
       return [];
     }
 
-    // If vehicle is not an array, but a single object, return in array.
+    // If vehicle is a single object, return formatted object in array.
     if (!Array.isArray(response['bustime-response'].vehicle)) {
       return [this.toDomainBus(response['bustime-response'].vehicle)];
     }
-
-    const buses: Bus[] = [];
-
-    // Iterate through vehicles and push to array.
-    for (const bus of response['bustime-response'].vehicle) {
-      buses.push(this.toDomainBus(bus));
-    }
-
-    return buses;
+    // Map vehicles to array of formatted objects.
+    return response['bustime-response'].vehicle.map((bus) => this.toDomainBus(bus));
   }
 
   private toDomainBus(bus: BusCta): Bus {
