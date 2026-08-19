@@ -1,6 +1,6 @@
-import { VehicleControllerH3 } from './controllers/vehicleController/VehicleControllerH3';
+import { VehicleControllerH3 } from './controllers/vehicleController/h3/VehicleControllerH3';
 import { VehicleProviderCta } from './providers/vehicleProvider/cta/VehicleProviderCta';
-import { VehicleServiceBase } from './services/vehicleSerivce/VehicleServiceBase';
+import { VehicleServiceBase } from './services/vehicleSerivce/base/VehicleServiceBase';
 import { H3, serve } from 'h3';
 
 export function createServer() {

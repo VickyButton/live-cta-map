@@ -1,5 +1,5 @@
-import type { VehicleProvider } from '../../providers/vehicleProvider.types';
-import type { VehicleService } from '../vehicleService.types';
+import type { VehicleProvider } from '../../../providers/vehicleProvider.types';
+import type { VehicleService } from '../../vehicleService.types';
 
 export class VehicleServiceBase implements VehicleService {
   private vehicleProvider: VehicleProvider;

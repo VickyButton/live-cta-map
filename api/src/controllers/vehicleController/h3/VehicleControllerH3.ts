@@ -1,4 +1,4 @@
-import type { VehicleService } from '../../services/vehicleService.types';
+import type { VehicleService } from '../../../services/vehicleService.types';
 import { defineEventHandler } from 'h3';
 
 export class VehicleControllerH3 {
