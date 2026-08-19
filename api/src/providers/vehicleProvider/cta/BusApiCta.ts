@@ -66,6 +66,7 @@ export class BusApiCta {
     if (!Array.isArray(response['bustime-response'].vehicle)) {
       return [this.toDomainBus(response['bustime-response'].vehicle)];
     }
+
     // Map vehicles to array of formatted objects.
     return response['bustime-response'].vehicle.map((bus) => this.toDomainBus(bus));
   }
