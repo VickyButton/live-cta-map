@@ -119,8 +119,13 @@ class TrainApiCta {
     for (const route of response.ctatt.route) {
       const routeName = route['@name'];
 
-      for (const train of route.train) {
-        trains.push(this.toDomainTrain(routeName, train));
+      // NOTE: If a route only has one active train, `route.train` will be the train object instead of an array.
+      if (Array.isArray(route.train)) {
+        for (const train of route.train) {
+          trains.push(this.toDomainTrain(routeName, train));
+        }
+      } else {
+        trains.push(this.toDomainTrain(routeName, route.train));
       }
     }
 
@@ -147,7 +152,7 @@ interface FetchTrainsResponseCta {
 
 interface RouteCta {
   '@name': string;
-  train: TrainCta[];
+  train: TrainCta | TrainCta[];
 }
 
 interface TrainCta {
