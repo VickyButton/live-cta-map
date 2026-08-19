@@ -1,4 +1,4 @@
-import type { Train } from '../../domain/vehicle.types';
+import type { Bus, Train } from '../../domain/vehicle.types';
 import type { VehicleProvider } from '../vehicleProvider.types';
 import { apiFetch } from '../../utils/apiFetch';
 
@@ -26,8 +26,8 @@ export class VehicleProviderCta implements VehicleProvider {
     });
   }
 
-  public async getBuses() {
-    return await this.busApi.getBuses();
+  public async getBuses(routes: string[]) {
+    return await this.busApi.getBuses(routes);
   }
 
   public async getTrains(routes: string[]) {
@@ -52,10 +52,62 @@ class BusApiCta {
     this.apiKey = config.apiKey;
   }
 
-  public async getBuses() {
-    // TODO: Implement.
-    return [];
+  public async getBuses(routes: string[]) {
+    const response = await this.fetchBuses(routes);
+
+    return this.mapBusesFromResponse(response);
   }
+
+  private async fetchBuses(routes: string[]) {
+    const params = this.createParams();
+
+    params.append('rt', routes.join(','));
+
+    const url = `${this.apiBaseUrl}/getvehicles`;
+
+    return await apiFetch.get<FetchBusesResponseCta>(url, params);
+  }
+
+  private createParams() {
+    return new URLSearchParams({
+      key: this.apiKey,
+      format: 'json',
+    });
+  }
+
+  private mapBusesFromResponse(response: FetchBusesResponseCta) {
+    const buses: Bus[] = [];
+
+    for (const bus of response['bustime-response'].vehicle) {
+      buses.push(this.toDomainBus(bus));
+    }
+
+    return buses;
+  }
+
+  private toDomainBus(bus: BusCta): Bus {
+    return {
+      id: bus.vid,
+      system: 'cta',
+      latitude: bus.lat,
+      longitude: bus.lon,
+      type: 'bus',
+      route: bus.rt,
+    };
+  }
+}
+
+interface FetchBusesResponseCta {
+  'bustime-response': {
+    vehicle: BusCta[];
+  };
+}
+
+interface BusCta {
+  vid: string;
+  lat: number;
+  lon: number;
+  rt: string;
 }
 
 /**
