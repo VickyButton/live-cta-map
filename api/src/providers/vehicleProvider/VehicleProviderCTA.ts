@@ -134,7 +134,7 @@ class TrainApiCta {
       latitude: train.lat,
       longitude: train.lon,
       type: 'train',
-      route: route,
+      route,
     };
   }
 }
