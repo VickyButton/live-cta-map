@@ -42,8 +42,6 @@ export class TrainApiCta {
   }
 
   private mapTrainsFromResponse(response: FetchTrainsResponseCta) {
-    const trains: Train[] = [];
-
     // Iterate through routes.
     for (const route of response.ctatt.route) {
       // If no trains included in response, exit early.
@@ -60,7 +58,7 @@ export class TrainApiCta {
       return route.train.map((train) => this.toDomainTrain(route['@name'], train));
     }
 
-    return trains;
+    return [];
   }
 
   private toDomainTrain(route: string, train: TrainCta): Train {
