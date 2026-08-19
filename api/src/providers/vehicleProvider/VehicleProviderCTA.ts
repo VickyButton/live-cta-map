@@ -87,7 +87,7 @@ class TrainApiCta {
 
     params.append('rt', routesCta.join(','));
 
-    const url = `http://${this.apiBaseUrl}/ttpositions.aspx`;
+    const url = `${this.apiBaseUrl}/ttpositions.aspx`;
 
     return await apiFetch.get<FetchTrainsResponseCta>(url, params);
   }
