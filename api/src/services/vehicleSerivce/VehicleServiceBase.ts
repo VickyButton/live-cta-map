@@ -10,8 +10,8 @@ export class VehicleServiceBase implements VehicleService {
     this.vehicleProvider = config.vehicleProvider;
   }
 
-  public async getBuses(routes: string[]) {
-    return await this.vehicleProvider.getBuses(routes);
+  public async getBuses() {
+    return await this.vehicleProvider.getBuses();
   }
 
   public async getTrains(routes: string[]) {

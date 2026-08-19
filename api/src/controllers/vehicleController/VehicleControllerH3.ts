@@ -11,10 +11,7 @@ export class VehicleControllerH3 {
   }
 
   public getBuses = defineEventHandler(async () => {
-    // TODO: Grab routes from request params.
-    const routes = ['22'];
-
-    return await this.vehicleService.getBuses(routes);
+    return await this.vehicleService.getBuses();
   });
   public getTrains = defineEventHandler(async () => {
     // TODO: Grab routes from request params.
