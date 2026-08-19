@@ -18,17 +18,16 @@ export class TrainApiCta {
     this.apiKey = config.apiKey;
   }
 
-  public async getTrains(routes: string[]) {
-    const response = await this.fetchTrains(routes);
+  public async getTrains() {
+    const response = await this.fetchTrains(ctaTrainRoutes);
 
     return this.mapTrainsFromResponse(response);
   }
 
   private async fetchTrains(routes: string[]) {
     const params = this.createParams();
-    const routesCta = this.mapCtaRoutes(routes);
 
-    params.append('rt', routesCta.join(','));
+    params.append('rt', routes.join(','));
 
     const url = `${this.apiBaseUrl}/ttpositions.aspx`;
 
@@ -40,20 +39,6 @@ export class TrainApiCta {
       key: this.apiKey,
       outputType: 'JSON',
     });
-  }
-
-  private mapCtaRoutes(routes: string[]) {
-    return routes.map((route) => {
-      if (this.isValidCtaRoute(route)) {
-        return ctaTrainRoutes[route];
-      }
-
-      throw new Error(`Unknown CTA train route: ${route}`);
-    });
-  }
-
-  private isValidCtaRoute(route: string): route is TrainRouteCta {
-    return route in ctaTrainRoutes;
   }
 
   private mapTrainsFromResponse(response: FetchTrainsResponseCta) {
@@ -109,15 +94,4 @@ interface TrainCta {
   lon: number;
 }
 
-const ctaTrainRoutes = {
-  red: 'red',
-  blue: 'blue',
-  brown: 'brn',
-  green: 'g',
-  orange: 'org',
-  purple: 'p',
-  pink: 'pink',
-  yellow: 'y',
-} as const;
-
-type TrainRouteCta = keyof typeof ctaTrainRoutes;
+const ctaTrainRoutes = ['red', 'blue', 'brn', 'g', 'org', 'p', 'pink', 'y'];

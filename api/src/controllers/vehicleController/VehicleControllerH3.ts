@@ -14,9 +14,6 @@ export class VehicleControllerH3 {
     return await this.vehicleService.getBuses();
   });
   public getTrains = defineEventHandler(async () => {
-    // TODO: Grab routes from request params.
-    const routes = ['red', 'blue', 'brown', 'green', 'orange', 'purple', 'pink', 'yellow'];
-
-    return await this.vehicleService.getTrains(routes);
+    return await this.vehicleService.getTrains();
   });
 }

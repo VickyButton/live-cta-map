@@ -14,7 +14,7 @@ export class VehicleServiceBase implements VehicleService {
     return await this.vehicleProvider.getBuses();
   }
 
-  public async getTrains(routes: string[]) {
-    return await this.vehicleProvider.getTrains(routes);
+  public async getTrains() {
+    return await this.vehicleProvider.getTrains();
   }
 }

@@ -30,7 +30,7 @@ export class VehicleProviderCta implements VehicleProvider {
     return await this.busApi.getBuses();
   }
 
-  public async getTrains(routes: string[]) {
-    return await this.trainApi.getTrains(routes);
+  public async getTrains() {
+    return await this.trainApi.getTrains();
   }
 }

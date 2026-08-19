@@ -8,5 +8,5 @@ export interface VehicleService {
   /**
    * Retrieves a list of active trains.
    */
-  getTrains(routes: string[]): Promise<Train[]>;
+  getTrains(): Promise<Train[]>;
 }
