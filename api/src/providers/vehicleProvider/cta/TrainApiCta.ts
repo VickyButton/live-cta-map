@@ -46,8 +46,6 @@ export class TrainApiCta {
 
     // Iterate through routes.
     for (const route of response.ctatt.route) {
-      const routeName = route['@name'];
-
       // If no trains included in response, exit early.
       if (!route.train) {
         return [];
@@ -55,11 +53,11 @@ export class TrainApiCta {
 
       // If train is a single object, return formatted object in array.
       if (!Array.isArray(route.train)) {
-        return [this.toDomainTrain(routeName, route.train)];
+        return [this.toDomainTrain(route['@name'], route.train)];
       }
 
       // Map trains to array of formatted objects.
-      return route.train.map((train) => this.toDomainTrain(routeName, train));
+      return route.train.map((train) => this.toDomainTrain(route['@name'], train));
     }
 
     return trains;
