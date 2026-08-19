@@ -58,6 +58,7 @@ export class TrainApiCta {
       return route.train.map((train) => this.toDomainTrain(route['@name'], train));
     }
 
+    // If no routes, return empty array.
     return [];
   }
 
