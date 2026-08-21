@@ -20,5 +20,8 @@
     "typescript": "6.0",
     "typescript-eslint": "^8.67.0",
     "vite": "^8.2.2"
+  },
+  "dependencies": {
+    "ol": "^10.10.0"
   }
 }
