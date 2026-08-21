@@ -1,6 +1,10 @@
 import { injectDependencies } from './main';
 import { useGlobalMap } from './services/globalMap';
 
+window.addEventListener('load', () => {
+  mountMap();
+});
+
 const { config, GlobalMapConstructor } = injectDependencies();
 const { load, setCenter, setZoom } = useGlobalMap(GlobalMapConstructor, {
   mapTilesDefaultApiUrl: config.mapTilesDefaultApiUrl,
@@ -9,12 +13,14 @@ const { load, setCenter, setZoom } = useGlobalMap(GlobalMapConstructor, {
   maxZoom: 20,
 });
 
-// Load map.
-load('map-container');
+function mountMap() {
+  // Load map.
+  load('map-container');
 
-// Set center to Chicago coordinates.
-setCenter({
-  latitude: -87.6232,
-  longitude: 41.8818,
-});
-setZoom(11);
+  // Set center to Chicago coordinates.
+  setCenter({
+    latitude: -87.6232,
+    longitude: 41.8818,
+  });
+  setZoom(11);
+}
