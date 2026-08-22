@@ -177,7 +177,7 @@ export class GlobalMapOL implements GlobalMap {
     }
 
     // Create feature.
-    const geometry = new Point([coordinates.latitude, coordinates.longitude]);
+    const geometry = new Point([coordinates.longitude, coordinates.latitude]);
     const feature = new Feature({
       geometry,
     });
