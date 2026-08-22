@@ -94,4 +94,4 @@ interface TrainCta {
   lon: string;
 }
 
-const ctaTrainRoutes = ['red', 'blue'];
+const ctaTrainRoutes = ['red', 'blue', 'brn', 'g', 'org', 'p', 'pink', 'y'];
