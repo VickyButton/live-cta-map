@@ -2,7 +2,7 @@ import { GlobalMapOL } from './models/GlobalMapOL';
 import { useGlobalMap } from './services/globalMap';
 import { provide } from './utils/dependencyInjection';
 
-window.addEventListener('load', () => setup);
+window.addEventListener('load', setup);
 
 function setup() {
   provideDependencies();
