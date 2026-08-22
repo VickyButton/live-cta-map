@@ -66,8 +66,8 @@ export class TrainApiCta {
     return {
       system: 'cta',
       id: train.rn,
-      latitude: train.lat,
-      longitude: train.lon,
+      latitude: Number(train.lat),
+      longitude: Number(train.lon),
       type: 'train',
       route,
     };
@@ -87,8 +87,8 @@ interface RouteCta {
 
 interface TrainCta {
   rn: string;
-  lat: number;
-  lon: number;
+  lat: string;
+  lon: string;
 }
 
 const ctaTrainRoutes = ['red', 'blue', 'brn', 'g', 'org', 'p', 'pink', 'y'];

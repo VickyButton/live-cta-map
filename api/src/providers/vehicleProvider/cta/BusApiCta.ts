@@ -75,8 +75,8 @@ export class BusApiCta {
     return {
       id: bus.vid,
       system: 'cta',
-      latitude: bus.lat,
-      longitude: bus.lon,
+      latitude: Number(bus.lat),
+      longitude: Number(bus.lon),
       type: 'bus',
       route: bus.rt,
     };
@@ -92,8 +92,8 @@ interface FetchBusesResponseCta {
 
 interface BusCta {
   vid: string;
-  lat: number;
-  lon: number;
+  lat: string;
+  lon: string;
   rt: string;
 }
 
