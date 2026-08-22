@@ -49,6 +49,7 @@ function drawBuses() {
       latitude: bus.latitude,
       longitude: bus.longitude,
     }, {
+      radius: 4,
       fillColor: 'rgba(0, 0, 255, 0.5)',
     });
   }
@@ -60,6 +61,7 @@ function drawTrains() {
       latitude: train.latitude,
       longitude: train.longitude,
     }, {
+      radius: 4,
       fillColor: 'rgba(255, 0, 0, 0.5)',
     });
   }

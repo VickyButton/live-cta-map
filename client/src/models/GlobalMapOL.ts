@@ -141,6 +141,7 @@ export class GlobalMapOL implements GlobalMap {
       iconSrc: options?.iconSrc,
       fillColor: options?.fillColor,
       strokeColor: options?.strokeColor,
+      radius: options?.radius,
     });
 
     // Give feature a unique ID.
@@ -161,7 +162,7 @@ export class GlobalMapOL implements GlobalMap {
 
     // Create and add circle style, if fill color or stroke color is provided.
     if (options?.fillColor || options?.strokeColor) {
-      const style = this.createCircleStyle(6, {
+      const style = this.createCircleStyle(options?.radius ?? 4, {
         fillColor: options?.fillColor,
         strokeColor: options?.strokeColor,
       });

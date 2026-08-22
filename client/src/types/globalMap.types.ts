@@ -11,6 +11,7 @@ export interface GlobalCoordinates3D extends GlobalCoordinates2D {
 }
 
 export interface MarkerOptions {
+  radius?: number;
   iconSrc?: string;
   fillColor?: string;
   strokeColor?: string;
