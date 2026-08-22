@@ -16,7 +16,6 @@ function provideDependencies() {
 }
 
 function loadMap() {
-  // Load map.
   load('map-container');
 }
 
