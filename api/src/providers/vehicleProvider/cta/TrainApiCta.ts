@@ -42,24 +42,27 @@ export class TrainApiCta {
   }
 
   private mapTrainsFromResponse(response: FetchTrainsResponseCta) {
+    const trains: Train[] = [];
+
     // Iterate through routes.
     for (const route of response.ctatt.route) {
-      // If no trains included in response, exit early.
+      // If no trains included in response, exit iteration early.
       if (!route.train) {
-        return [];
+        continue;
       }
 
-      // If train is a single object, return formatted object in array.
+      // If train is a single object, push formatted object to array.
       if (!Array.isArray(route.train)) {
-        return [this.toDomainTrain(route['@name'], route.train)];
+        trains.push(this.toDomainTrain(route['@name'], route.train));
+
+        continue;
       }
 
       // Map trains to array of formatted objects.
-      return route.train.map((train) => this.toDomainTrain(route['@name'], train));
+      trains.push(...route.train.map((train) => this.toDomainTrain(route['@name'], train)));
     }
 
-    // If no routes, return empty array.
-    return [];
+    return trains;
   }
 
   private toDomainTrain(route: string, train: TrainCta): Train {
@@ -91,4 +94,4 @@ interface TrainCta {
   lon: string;
 }
 
-const ctaTrainRoutes = ['red', 'blue', 'brn', 'g', 'org', 'p', 'pink', 'y'];
+const ctaTrainRoutes = ['red', 'blue'];
