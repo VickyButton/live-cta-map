@@ -31,7 +31,7 @@ function setMapView() {
     latitude: -87.6232,
     longitude: 41.8818,
   });
-  setZoom(11);
+  setZoom(12);
 }
 
 function loadVehicles() {
