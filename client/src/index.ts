@@ -1,5 +1,5 @@
 import { GlobalMapOL } from './models/GlobalMapOL';
-import { VehicleApiBase } from './models/VehicleApi';
+import { VehicleApiBase } from './models/VehicleApiBase';
 import { useGlobalMap } from './services/globalMap';
 import { useVehicleApi } from './services/vehicleApi';
 import { provide } from './utils/dependencyInjection';
